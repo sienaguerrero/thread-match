@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thread Match</title>
+  <meta name="description" content="Snap a photo of fabric, tap a spot, and get the closest DMC embroidery floss colors. Runs in your browser; photos never leave your device.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='4' width='20' height='4' rx='2' fill='%2305506e'/%3E%3Crect x='6' y='24' width='20' height='4' rx='2' fill='%2305506e'/%3E%3Crect x='9' y='8' width='14' height='16' fill='%2322bfd8'/%3E%3Cpath d='M9 12h14M9 16h14M9 20h14' stroke='%230a86a8' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <svg class="spool" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="6" y="4" width="20" height="4" rx="2" class="spool-end"/>
+      <rect x="6" y="24" width="20" height="4" rx="2" class="spool-end"/>
+      <rect x="9" y="8" width="14" height="16" class="spool-thread"/>
+      <path d="M9 12h14M9 16h14M9 20h14" class="spool-wind"/>
+    </svg>
+    <div>
+      <h1>thread match</h1>
+      <p class="tag">snap your fabric, tap a spot, get the floss</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="photo-card">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept="image/*">
+        <span class="drop-big">drop a fabric photo here</span>
+        <span class="drop-small">or tap to pick one (your camera works too)</span>
+      </label>
+
+      <div class="stage" id="stage" hidden>
+        <div class="canvas-wrap">
+          <canvas id="photo" tabindex="0" aria-label="Fabric photo. Click or tap a spot to match it. Arrow keys move the picker, Enter matches."></canvas>
+          <div class="loupe" id="loupe" hidden></div>
+        </div>
+        <div class="controls">
+          <fieldset class="size">
+            <legend>picker size</legend>
+            <label><input type="radio" name="size" value="3"> tiny</label>
+            <label><input type="radio" name="size" value="8" checked> medium</label>
+            <label><input type="radio" name="size" value="18"> big</label>
+          </fieldset>
+          <button type="button" id="palette-btn" class="btn">find the main colors</button>
+          <button type="button" id="new-photo" class="btn ghost">new photo</button>
+        </div>
+        <p class="quick" id="quick" hidden></p>
+      </div>
+
+      <div class="or-pick">
+        <span>no photo? pick a color</span>
+        <input type="color" id="color-pick" value="#22bfd8" aria-label="Pick a color to match">
+      </div>
+    </section>
+
+    <section class="card" id="palette-card" hidden>
+      <h2>main colors in this photo</h2>
+      <p class="hint">tap one to see more matches</p>
+      <ul class="palette" id="palette"></ul>
+    </section>
+
+    <section class="card" id="result-card" hidden aria-live="polite">
+      <div class="sample">
+        <div class="sample-swatch" id="sample-swatch"></div>
+        <div>
+          <h2>your color</h2>
+          <code id="sample-hex"></code>
+        </div>
+      </div>
+      <ol class="matches" id="matches"></ol>
+    </section>
+
+    <section class="card" id="list-card" hidden>
+      <h2>my thread list</h2>
+      <ul class="list" id="list"></ul>
+      <div class="list-actions">
+        <button type="button" class="btn" id="copy-list">copy list</button>
+        <button type="button" class="btn ghost" id="clear-list">clear</button>
+        <span class="copied" id="copied" role="status"></span>
+      </div>
+    </section>
+
+    <section class="tips">
+      <h2>for the truest match</h2>
+      <ul>
+        <li>shoot in daylight near a window, no flash, no filter</li>
+        <li>use the big picker on prints so it blends the dots like your eye does</li>
+        <li>screens and cameras both shift color, so check your pick against a real floss card or the skein in the shop</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>your photo stays on your device. nothing is uploaded.</p>
+    <p>DMC color values are screen approximations from the open <a href="https://github.com/sharlagelfand/dmc">dmc</a> dataset (MIT). matches use CIEDE2000. not affiliated with DMC.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
