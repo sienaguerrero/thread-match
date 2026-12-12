@@ -11,10 +11,12 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="y2k.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="top">
+<body class="y2k-sky">
+  <script>if (matchMedia("(prefers-color-scheme: dark)").matches) document.body.classList.add("y2k-sky-dark");</script>
+  <header class="top y2k-masthead">
     <svg class="spool" viewBox="0 0 32 32" aria-hidden="true">
       <rect x="6" y="4" width="20" height="4" rx="2" class="spool-end"/>
       <rect x="6" y="24" width="20" height="4" rx="2" class="spool-end"/>
@@ -22,83 +24,92 @@
       <path d="M9 12h14M9 16h14M9 20h14" class="spool-wind"/>
     </svg>
     <div>
-      <h1>thread match</h1>
-      <p class="tag">snap your fabric, tap a spot, get the floss</p>
+      <h1 class="y2k-wordmark">thread match<span class="y2k-spark y2k-spark-2" aria-hidden="true">&#10022;</span></h1>
+      <p class="y2k-tagline">snap your fabric, tap a spot, get the floss</p>
     </div>
   </header>
 
   <main>
-    <section class="card" id="photo-card">
-      <label class="drop" id="drop" for="file">
-        <input type="file" id="file" accept="image/*">
-        <span class="drop-big">drop a fabric photo here</span>
-        <span class="drop-small">or tap to pick one (your camera works too)</span>
-      </label>
+    <section class="y2k-window" id="photo-card">
+      <div class="y2k-titlebar"><h2 class="y2k-titlebar-title">fabric photo</h2><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+      <div class="y2k-window-body">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="image/*">
+          <span class="drop-big">drop a fabric photo here</span>
+          <span class="drop-small">or tap to pick one (your camera works too)</span>
+        </label>
 
-      <div class="stage" id="stage" hidden>
-        <div class="canvas-wrap">
-          <canvas id="photo" tabindex="0" aria-label="Fabric photo. Click or tap a spot to match it. Arrow keys move the picker, Enter matches."></canvas>
-          <div class="loupe" id="loupe" hidden></div>
+        <div class="stage" id="stage" hidden>
+          <div class="canvas-wrap">
+            <canvas id="photo" tabindex="0" aria-label="Fabric photo. Click or tap a spot to match it. Arrow keys move the picker, Enter matches."></canvas>
+            <div class="loupe" id="loupe" hidden></div>
+          </div>
+          <div class="controls">
+            <fieldset class="size y2k-radios">
+              <legend>picker size</legend>
+              <label class="y2k-radio"><input type="radio" name="size" value="3"><span>tiny</span></label>
+              <label class="y2k-radio"><input type="radio" name="size" value="8" checked><span>medium</span></label>
+              <label class="y2k-radio"><input type="radio" name="size" value="18"><span>big</span></label>
+            </fieldset>
+            <button type="button" id="palette-btn" class="y2k-btn y2k-btn-primary">find the main colors</button>
+            <button type="button" id="new-photo" class="y2k-btn">new photo</button>
+          </div>
+          <p class="quick" id="quick" hidden></p>
         </div>
-        <div class="controls">
-          <fieldset class="size">
-            <legend>picker size</legend>
-            <label><input type="radio" name="size" value="3"> tiny</label>
-            <label><input type="radio" name="size" value="8" checked> medium</label>
-            <label><input type="radio" name="size" value="18"> big</label>
-          </fieldset>
-          <button type="button" id="palette-btn" class="btn">find the main colors</button>
-          <button type="button" id="new-photo" class="btn ghost">new photo</button>
-        </div>
-        <p class="quick" id="quick" hidden></p>
-      </div>
 
-      <div class="or-pick">
-        <span>no photo? pick a color</span>
-        <input type="color" id="color-pick" value="#22bfd8" aria-label="Pick a color to match">
+        <div class="or-pick">
+          <span>no photo? pick a color</span>
+          <input type="color" id="color-pick" value="#22bfd8" aria-label="Pick a color to match">
+        </div>
       </div>
     </section>
 
-    <section class="card" id="palette-card" hidden>
-      <h2>main colors in this photo</h2>
-      <p class="hint">tap one to see more matches</p>
-      <ul class="palette" id="palette"></ul>
+    <section class="y2k-window" id="palette-card" hidden>
+      <div class="y2k-titlebar"><h2 class="y2k-titlebar-title">main colors in this photo</h2><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+      <div class="y2k-window-body">
+        <p class="hint y2k-hint">tap one to see more matches</p>
+        <ul class="palette" id="palette"></ul>
+      </div>
     </section>
 
-    <section class="card" id="result-card" hidden aria-live="polite">
-      <div class="sample">
-        <div class="sample-swatch" id="sample-swatch"></div>
-        <div>
-          <h2>your color</h2>
+    <section class="y2k-window" id="result-card" hidden aria-live="polite">
+      <div class="y2k-titlebar"><h2 class="y2k-titlebar-title">your color</h2><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+      <div class="y2k-window-body">
+        <div class="sample">
+          <div class="sample-swatch" id="sample-swatch"></div>
           <code id="sample-hex"></code>
         </div>
-      </div>
-      <ol class="matches" id="matches"></ol>
-    </section>
-
-    <section class="card" id="list-card" hidden>
-      <h2>my thread list</h2>
-      <ul class="list" id="list"></ul>
-      <div class="list-actions">
-        <button type="button" class="btn" id="copy-list">copy list</button>
-        <button type="button" class="btn ghost" id="clear-list">clear</button>
-        <span class="copied" id="copied" role="status"></span>
+        <ol class="matches" id="matches"></ol>
       </div>
     </section>
 
-    <section class="tips">
-      <h2>for the truest match</h2>
-      <ul>
-        <li>shoot in daylight near a window, no flash, no filter</li>
-        <li>use the big picker on prints so it blends the dots like your eye does</li>
-        <li>screens and cameras both shift color, so check your pick against a real floss card or the skein in the shop</li>
-      </ul>
+    <section class="y2k-window" id="list-card" hidden>
+      <div class="y2k-titlebar"><h2 class="y2k-titlebar-title">my thread list</h2><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+      <div class="y2k-window-body">
+        <ul class="list" id="list"></ul>
+        <div class="list-actions">
+          <button type="button" class="y2k-btn y2k-btn-primary" id="copy-list">copy list</button>
+          <button type="button" class="y2k-btn" id="clear-list">clear</button>
+          <span class="copied" id="copied" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="y2k-window">
+      <div class="y2k-titlebar"><h2 class="y2k-titlebar-title">for the truest match</h2><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+      <div class="y2k-window-body">
+        <ul class="y2k-orbs">
+          <li>shoot in daylight near a window, no flash, no filter</li>
+          <li>use the big picker on prints so it blends the dots like your eye does</li>
+          <li>screens and cameras both shift color, so check your pick against a real floss card or the skein in the shop</li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>your photo stays on your device. nothing is uploaded.</p>
-    <p>DMC color values are screen approximations from the open <a href="https://github.com/sharlagelfand/dmc">dmc</a> dataset (MIT). matches use CIEDE2000. not affiliated with DMC.</p>
+  <footer class="y2k-footer">
+    <span>your photo stays on your device. nothing is uploaded.</span>
+    <span class="y2k-footer-notice">DMC color values are screen approximations from the open <a href="https://github.com/sharlagelfand/dmc">dmc</a> dataset (MIT). matches use CIEDE2000. not affiliated with DMC.</span>
   </footer>
 
   <script type="module" src="app.js"></script>
