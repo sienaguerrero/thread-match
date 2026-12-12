@@ -27,6 +27,16 @@ Then open http://localhost:4250. It needs a server (not `file://`) because it lo
 
 To add another brand, drop a JSON file in the same shape (`brand`, `threads: [{id, name, hex}]`) next to it.
 
+## Shared look
+
+`site/y2k.css` is the siena.codes look, copied from the y2k-ui release pinned by tag and commit in `y2k-ui.lock`. It is committed, so the deploy needs nothing extra. `site/style.css` holds only what is particular to this page. To move to another release, pass its tag:
+
+```bash
+scripts/fetch-y2k v0.4.2
+```
+
+That script reads y2k-ui, a private repo, so it needs a GitHub login that can open it.
+
 ## Tests
 
 ```bash

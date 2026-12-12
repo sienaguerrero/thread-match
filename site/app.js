@@ -208,12 +208,12 @@ function showMatches(hex, lab) {
     li.innerHTML = `
       <span class="pair" aria-hidden="true"><span style="background:${hex}"></span><span style="background:${thread.hex}"></span></span>
       <span class="match-name">
-        <b>${brand} ${esc(thread.id)}</b><span class="badge ${label.replace(" ", "-")}">${label}</span>
+        <b>${brand} ${esc(thread.id)}</b><span class="y2k-badge ${label.replace(" ", "-")}">${label}</span>
         <small>${esc(thread.name)} · ΔE ${dE.toFixed(1)}</small>
       </span>`;
     const add = document.createElement("button");
     add.type = "button";
-    add.className = "add";
+    add.className = "add y2k-btn";
     syncAdd(add, thread);
     add.addEventListener("click", () => {
       toggleList(thread);

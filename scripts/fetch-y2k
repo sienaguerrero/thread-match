@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+lock="$here/y2k-ui.lock"
+remote="${Y2K_UI_REMOTE:-https://github.com/sienaguerrero/y2k-ui.git}"
+tmp=""
+trap 'if [ -n "$tmp" ]; then rm -rf "$tmp"; fi' EXIT
+
+fail() {
+  echo "fetch-y2k: $1" >&2
+  exit 1
+}
+
+if [ $# -gt 0 ]; then
+  tag="$1"
+  want=""
+else
+  read -r tag want < "$lock" || fail "can't read $lock"
+  [ "${#want}" -eq 40 ] || fail "$lock needs a tag and a full commit SHA"
+fi
+
+tmp="$(mktemp -d)"
+git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$tag" "$remote" "$tmp"
+
+got="$(git -C "$tmp" rev-parse HEAD)"
+if [ -z "$want" ]; then
+  tagged="$(git -C "$tmp" rev-parse --verify --quiet "refs/tags/$tag^{commit}")" || fail "$tag is not a tag"
+  [ "$tagged" = "$got" ] || fail "$tag is also a branch name, so the download is not the tag"
+elif [ "$got" != "$want" ]; then
+  fail "$tag is $got, but y2k-ui.lock expects $want"
+fi
+
+git -C "$tmp" cat-file -e HEAD:y2k.css || fail "$tag has no y2k.css"
+git -C "$tmp" show HEAD:y2k.css > "$here/site/y2k.css"
+
+if [ -z "$want" ]; then
+  printf '%s %s\n' "$tag" "$got" > "$lock"
+fi
+echo "y2k-ui $tag $got"
