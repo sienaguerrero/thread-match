@@ -55,6 +55,8 @@
 
 .y2k-sky {
   margin: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font: 13px/1.45 var(--y2k-font);
   color: var(--ink);
   background-color: var(--cyan);
@@ -239,6 +241,10 @@
   cursor: not-allowed;
 }
 .y2k-btn-small { font-size: 11px; padding: 3px 7px; }
+@media (pointer: coarse) {
+  .y2k-btn { padding: 12px 14px; }
+  .y2k-btn-small { padding: 8px 10px; }
+}
 
 .y2k-gel, .y2k-gel:visited {
   --gel: var(--cyan);
@@ -326,6 +332,10 @@
   .y2k-gel { transition: none; }
 }
 [data-motion="reduce"] .y2k-gel { transition: none; }
+@media (pointer: coarse) {
+  .y2k-gel { min-height: 44px; }
+  .y2k-gel-small { min-height: 34px; }
+}
 
 .y2k-tab:focus-visible, .y2k-tab.is-focus {
   outline: 3px solid var(--deep);
@@ -375,6 +385,9 @@
 }
 .y2k-tabs-bevel .y2k-tab[aria-selected="true"] .y2k-tab-count, .y2k-tabs-bevel .y2k-tab[aria-current] .y2k-tab-count { color: var(--deep); }
 .y2k-tabpanel { padding: 10px 0 0; }
+@media (pointer: coarse) {
+  .y2k-tab { padding: 14px 12px 13px; }
+}
 
 .y2k-badge {
   display: inline-flex;
@@ -1265,6 +1278,9 @@ a.y2k-b88:hover, .y2k-b88.is-hover { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .
   color: var(--mute);
 }
 .y2k-error { font-weight: normal; font-size: 11px; color: var(--red); }
+@media (pointer: coarse) {
+  .y2k-input, .y2k-textarea { font-size: 16px; padding: 8px 10px; }
+}
 
 .y2k-rainbow {
   --rainbow-1: var(--red);
@@ -1403,6 +1419,9 @@ a.y2k-b88:hover, .y2k-b88.is-hover { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .
 }
 .y2k-radio span:hover, .y2k-radio.is-hover span { background: linear-gradient(180deg, var(--white), var(--butter)); }
 .y2k-radio input:disabled + span { color: var(--silver-lo); text-shadow: 1px 1px 0 var(--white); background: var(--silver); cursor: not-allowed; }
+@media (pointer: coarse) {
+  .y2k-radio span { padding: 12px 14px; }
+}
 
 .y2k-poll {
   --poll-bar: var(--deep);
@@ -1559,6 +1578,11 @@ a.y2k-b88:hover, .y2k-b88.is-hover { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .
 @media (forced-colors: active) {
   .y2k-check input::before { background: CanvasText; }
 }
+@media (pointer: coarse) {
+  .y2k-check { align-items: center; gap: 10px; }
+  .y2k-check input { width: 24px; height: 24px; }
+  .y2k-check input::before { width: 16px; height: 16px; }
+}
 
 .y2k-select {
   --y2k-select-arrow: var(--ink);
@@ -1591,6 +1615,9 @@ a.y2k-b88:hover, .y2k-b88.is-hover { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .
 }
 .y2k-select:disabled { --y2k-select-arrow: var(--silver-lo); color: var(--silver-lo); background-color: var(--silver); cursor: not-allowed; }
 .y2k-select[aria-invalid="true"] { border-style: solid; border-color: var(--red); }
+@media (pointer: coarse) {
+  .y2k-select { font-size: 16px; padding-top: 8px; padding-bottom: 8px; }
+}
 
 .y2k-lcd {
   display: inline-block;
@@ -1720,6 +1747,9 @@ a.y2k-b88:hover, .y2k-b88.is-hover { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .
 [data-motion="reduce"] .y2k-marquee-items, [data-motion="reduce"] .y2k-marquee-discs .y2k-marquee-items li + li::before { animation: none; }
 [data-motion="reduce"] .y2k-marquee-items { padding-left: 0; flex-wrap: wrap; white-space: normal; }
 [data-motion="reduce"] .y2k-marquee-track { white-space: normal; }
+@media (pointer: coarse) {
+  .y2k-marquee-pause { width: 44px; min-height: 36px; }
+}
 
 .y2k-msg {
   margin: 0;
@@ -2019,6 +2049,10 @@ html:has(.y2k-dialog:modal) { overflow: hidden; }
 }
 [data-motion="reduce"] .y2k-led { animation: none; }
 [data-motion="reduce"] .y2k-arm { transition: none; }
+@media (max-width: 374px) {
+  .y2k-platter { zoom: .7; }
+  .y2k-nowtext { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+}
 
 .y2k-masthead {
   padding: 14px 16px 12px;
@@ -2100,6 +2134,10 @@ html:has(.y2k-dialog:modal) { overflow: hidden; }
 }
 .y2k-footer a { color: var(--deep); }
 .y2k-footer-notice { flex-basis: 100%; font-size: 10px; color: var(--mute); }
+@media (pointer: coarse) {
+  .y2k-footer, .y2k-footer-notice { font-size: 12px; }
+  .y2k-footer a { display: inline-block; padding: 6px 0; }
+}
 
 .y2k-construction { text-align: center; }
 .y2k-construction-sign {
