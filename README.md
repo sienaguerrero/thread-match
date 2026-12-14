@@ -14,6 +14,12 @@ python3 -m http.server 4250 --directory site
 
 Then open http://localhost:4250. It needs a server (not `file://`) because it loads ES modules and the catalog JSON.
 
+To have the page update each time you save HTML, CSS or JavaScript, use Vite instead. It needs Node, and a connection the first time; after that, add `--offline` after `npx` to run it without one.
+
+```bash
+npx vite@8 site --port 4250
+```
+
 ## How matching works
 
 - The picker averages a small disk of pixels in linear RGB, so a print blends the way your eye blends it.
